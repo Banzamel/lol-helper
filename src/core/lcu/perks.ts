@@ -1,6 +1,6 @@
 // Exports a rune page and summoner spells to the League client.
-// The rune page reuses a page created by this app (name prefix) when one exists; if the
-// account has no free page, the caller can confirm overwriting the currently selected page.
+// Every exported rune page is a new page: earlier ones (the app's too) are kept. Only when the
+// account has no free page can the caller confirm overwriting the currently selected page.
 import type { Role } from '../data/types.ts';
 import type { RunePage } from '../engine/types.ts';
 import type { RawJson } from '../shared/json.ts';
@@ -20,12 +20,6 @@ export async function exportRunePage(lcu: Lcu, runes: RunePage, name: string, { 
     selectedPerkIds: runes.selectedPerkIds,
     current: true,
   };
-  const ours = pages.find((p) => p.isEditable && p.name.startsWith(PAGE_PREFIX));
-  if (ours) {
-    await lcu.request('DELETE', `/lol-perks/v1/pages/${ours.id}`);
-    await lcu.request('POST', '/lol-perks/v1/pages', body);
-    return { status: 'ok' };
-  }
   try {
     await lcu.request('POST', '/lol-perks/v1/pages', body);
     return { status: 'ok' };

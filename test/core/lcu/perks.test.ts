@@ -23,10 +23,10 @@ function fakeLcu(responses: Record<string, unknown>, failPost = false) {
   return { lcu, calls };
 }
 
-test('the app\'s own rune page is replaced', async () => {
+test('a new rune page never replaces an earlier one, the app\'s own included', async () => {
   const { lcu, calls } = fakeLcu({ '/lol-perks/v1/pages': [{ id: 7, name: 'LoL Helper: Ahri', isEditable: true }] });
   assert.deepStrictEqual(await exportRunePage(lcu, runes, 'Ahri'), { status: 'ok' });
-  assert.deepStrictEqual(calls.map((c) => c[0]), ['GET', 'DELETE', 'POST']);
+  assert.deepStrictEqual(calls.map((c) => c[0]), ['GET', 'POST']);
 });
 
 test('without a free page the player is asked before the current page is overwritten', async () => {
