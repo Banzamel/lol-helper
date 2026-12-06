@@ -7,6 +7,8 @@ moves them into a numbered section automatically (see README → Versioning).
 
 ## [Unreleased]
 
+## [0.15.7] - 2026-12-06
+
 ### Changed
 - The widget has a move button (✥) in its header: click it to enter move mode, drag the widget, click it again
   to lock. The move mode shortcut is gone (show / hide keeps its shortcut).
@@ -389,7 +391,8 @@ First public release.
 - Versioning: SemVer, changelog automation, version/tag check and a GitHub Actions workflow that
   tests every push and builds and publishes the installer for `v*` tags.
 
-[Unreleased]: https://github.com/Banzamel/lol-helper/compare/v0.15.6...HEAD
+[Unreleased]: https://github.com/Banzamel/lol-helper/compare/v0.15.7...HEAD
+[0.15.7]: https://github.com/Banzamel/lol-helper/compare/v0.15.6...v0.15.7
 [0.15.6]: https://github.com/Banzamel/lol-helper/compare/v0.15.5...v0.15.6
 [0.15.5]: https://github.com/Banzamel/lol-helper/compare/v0.15.4...v0.15.5
 [0.15.4]: https://github.com/Banzamel/lol-helper/compare/v0.15.3...v0.15.4
