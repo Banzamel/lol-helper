@@ -8,7 +8,20 @@ moves them into a numbered section automatically (see README → Versioning).
 ## [Unreleased]
 
 ### Changed
+- The widget has a move button (✥) in its header: click it to enter move mode, drag the widget, click it again
+  to lock. The move mode shortcut is gone (show / hide keeps its shortcut).
+- Exporting a rune page always creates a new page; earlier pages, the app's own included, are no longer
+  replaced. Only with no free page left does the app still ask before overwriting the selected one.
 - The repository is now `github.com/Banzamel/lol-helper` (was `LoLHelper`); updates, the README and release links use the new address. Installed versions keep updating through GitHub's redirect.
+
+### Fixed
+- Boots bought after the bot lane role quest are no longer shown as missing (they go straight into the quest
+  slot, which the game does not report, so the widget kept recommending them and nothing after them). Gold the
+  visible inventory does not account for is now read as boots bought or upgraded in that slot.
+- Boots in the extra (seventh) slot now free an inventory slot in the build too: once the role quest moves them
+  there, the build grows to six items instead of ending after five.
+- The widget disappears as soon as the match ends (it stayed on the victory / defeat screen, and in move mode
+  even after it).
 
 ## [0.15.6] - 2026-11-27
 

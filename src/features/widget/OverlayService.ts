@@ -51,12 +51,15 @@ export class OverlayService {
     }, SAVE_DELAY_MS);
   }
 
-  // A simulated match is never shown over the desktop.
+  // A simulated match is never shown over the desktop. A match is over once the game reports its
+  // end (the client stays InProgress on the victory screen): the widget goes, move mode with it
+  // (the preview keeps its own).
   private async onGame() {
     const { game } = this.live.store.get();
-    const active = isPlaying(game) && !game.demo;
-    if (active !== this.store.get().gameActive) {
-      this.store.set({ gameActive: active, ...(active ? {} : { userHidden: false }) });
+    const active = isPlaying(game) && !game.demo && !game.result;
+    const s = this.store.get();
+    if (active !== s.gameActive) {
+      this.store.set({ gameActive: active, ...(active ? {} : { userHidden: false, moveMode: s.preview }) });
       this.update();
     }
     await this.push();
@@ -74,7 +77,7 @@ export class OverlayService {
   // Sends the widget what it shows; the build is recomputed only when it can change.
   private async push() {
     const { game } = this.live.store.get();
-    const playing = isPlaying(game) && !game.demo ? game : null;
+    const playing = isPlaying(game) && !game.demo && !game.result ? game : null;
     const data = this.database.data;
     if (playing && data) {
       const key = widgetKey(playing);
