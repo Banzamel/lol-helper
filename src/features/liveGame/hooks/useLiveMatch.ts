@@ -17,7 +17,7 @@ function viewKey(g: PlayingGame, charts: boolean) {
     g.objectives, (g.timeline || []).length, Math.floor(g.gameTime / (charts ? 20 : 1))]);
 }
 
-const buildKey = (g: PlayingGame) => JSON.stringify([g.me.items, g.me.level, Math.floor(g.me.gold / 100), buildInputs(g)]);
+const buildKey = (g: PlayingGame) => JSON.stringify([g.me.items, g.me.hiddenBoots, g.me.level, Math.floor(g.me.gold / 100), buildInputs(g)]);
 
 export function useLiveMatch(game: LiveGame | null, charts: boolean): { game: PlayingGame; data: LiveData } | null {
   const builds = useService(BuildService);

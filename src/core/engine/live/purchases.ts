@@ -28,9 +28,10 @@ export interface PlanNode {
   children: PlanNode[];
 }
 
-// Buy order: first item, boots, then the rest (owned items keep their place at the front).
+// Buy order: first item, boots, then the rest (owned items keep their place at the front). The
+// build has five items, six when the boots sit in the extra slot.
 export function purchaseOrder(build: Pick<Build, 'full' | 'boots'>): number[] {
-  const full = build.full.slice(0, 5);
+  const full = build.full.slice(0, 6);
   const boots = build.boots ? [build.boots.id] : [];
   return [...full.slice(0, 1), ...boots, ...full.slice(1)];
 }

@@ -1,10 +1,12 @@
-// Boots the Live Client API does not report. Since the 2026 role quests boots can sit in an extra
-// slot (the bot lane quest moves them there, the Magical Footwear rune grants them there) and the
-// API lists only slots 0–6, so the player's boots vanish from the inventory. Per match this
-// remembers the boots once seen, assumes the rune's boots once granted, and reads a purchase that
-// changed no visible item as an upgrade of the hidden boots.
+// Boots the Live Client API does not report. Since the 2026 role quests the bot lane quest
+// reserves an extra slot for boots: boots owned when it completes move there, boots bought later
+// go straight there, and the API lists only slots 0–6 (the Magical Footwear rune's boots land
+// there too). Per match this remembers the boots once seen, assumes the rune's boots once granted,
+// and reads gold the visible inventory does not explain (hiddenSpend.ts) as boots bought or
+// upgraded in that slot.
 import type { Db } from '../data/types.ts';
 import { isFinishedBoots } from '../engine/live/purchases.ts';
+import { hiddenSpend } from './hiddenSpend.ts';
 import type { HiddenBoots, LiveGame } from './types.ts';
 
 const BOOTS = 1001;
@@ -13,17 +15,27 @@ const MAGICAL_FOOTWEAR = 8304;
 // The rune grants its boots at 12:00, 45 s earlier per champion takedown.
 const RUNE_GRANT_AT = 12 * 60;
 const RUNE_TAKEDOWN_BONUS = 45;
-// More than any consumable that stays in the inventory: a purchase this big that changed no
-// visible item went into the hidden slot (elixirs are drunk on purchase and cost 500).
-const HIDDEN_PURCHASE = 600;
-
-const sameItems = (a: number[], b: number[]) => a.length === b.length && [...a].sort().join() === [...b].sort().join();
+// Unexplained gold: plain Boots cost 300; an upgrade costs 600 or more, a whole pair 900 or more.
+// Elixirs (500, drunk on purchase) and Control Wards (stored in the support quest slot) fall
+// outside these ranges; income between polls only lowers the amount.
+const PLAIN = { min: 200, max: 450 };
+const UPGRADE_MIN = 540;
+const WHOLE_PAIR_MIN = 900;
 
 export function runeBootsGranted(game: LiveGame): boolean {
   const me = game.me;
   if (!me || !me.runes || !me.runes.selectedPerkIds.includes(MAGICAL_FOOTWEAR)) return false;
   const takedowns = (me.scores.kills || 0) + (me.scores.assists || 0);
   return game.gameTime >= RUNE_GRANT_AT - RUNE_TAKEDOWN_BONUS * takedowns;
+}
+
+// What the boots slot holds after `spent` gold went into it.
+function afterHiddenPurchase(seen: HiddenBoots | null, spent: number): HiddenBoots | null {
+  if (seen?.finished) return seen;
+  if (seen) return spent >= UPGRADE_MIN ? { id: null, finished: true } : seen;
+  if (spent >= WHOLE_PAIR_MIN) return { id: null, finished: true };
+  if (spent >= PLAIN.min && spent <= PLAIN.max) return { id: BOOTS, finished: false };
+  return null;
 }
 
 export class BootsTracker {
@@ -44,10 +56,7 @@ export class BootsTracker {
       return game;
     }
     if (!this.seen && runeBootsGranted(game)) this.seen = { id: RUNE_BOOTS, finished: false };
-    // Gold spent while the visible inventory stayed the same: the hidden boots were upgraded.
-    if (this.seen && !this.seen.finished && prev && sameItems(prev.items, me.items) && prev.gold - me.gold >= HIDDEN_PURCHASE) {
-      this.seen = { id: null, finished: true };
-    }
+    if (prev) this.seen = afterHiddenPurchase(this.seen, hiddenSpend(db, prev, this.last));
     return this.seen ? { ...game, me: { ...me, hiddenBoots: { ...this.seen } } } : game;
   }
 }

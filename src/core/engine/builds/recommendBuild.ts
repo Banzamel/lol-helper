@@ -114,7 +114,9 @@ export function recommendBuild(db: Db, req: BuildRequest): Build {
   const taken = [...core, ...start.slice(3)];
   const situ = pickSituational(scored, taken, style);
   // In a running match the situation counts more: a fed burst enemy pulls Maw / Edge of Night in.
-  const full = grow(scored, taken, 5, t.live ? 0.6 : 0.3, style).slice(0, 5);
+  // Boots in the slot the game does not report (role quest) leave room for a sixth item.
+  const size = req.hiddenBoots ? 6 : 5;
+  const full = grow(scored, taken, size, t.live ? 0.6 : 0.3, style).slice(0, size);
   // Why an item: the enemy situation, the player's history, and what it does with the rest.
   const reasonsOf = (item: Item): TextKey[] => {
     const s = byItem.get(item);

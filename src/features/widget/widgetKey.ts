@@ -5,5 +5,5 @@ import type { PlayingGame } from '../../core/live/types.ts';
 import { buildInputs } from '../liveGame/index.ts';
 
 export function widgetKey(game: PlayingGame): string {
-  return JSON.stringify([game.me.items, game.me.level, Math.floor(game.me.gold / 50), game.enemies.map((e) => e.rank), buildInputs(game)]);
+  return JSON.stringify([game.me.items, game.me.hiddenBoots, game.me.level, Math.floor(game.me.gold / 50), game.enemies.map((e) => e.rank), buildInputs(game)]);
 }
