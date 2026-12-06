@@ -16,8 +16,8 @@ pub fn overlay_place(app: AppHandle, x: f64, y: f64) -> Result<()> {
 }
 
 #[tauri::command]
-pub fn overlay_resize(app: AppHandle, overlay: State<'_, Overlay>, height: f64, drag_height: f64) -> Result<()> {
-    overlay.resize(&app, height, drag_height)
+pub fn overlay_resize(app: AppHandle, overlay: State<'_, Overlay>, height: f64, drag_height: f64, button: [f64; 4]) -> Result<()> {
+    overlay.resize(&app, height, drag_height, button)
 }
 
 #[tauri::command]

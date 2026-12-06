@@ -12,6 +12,7 @@ export const nativeEvents = {
   downloadTick: (fn: (t: { done: number; total: number }) => void) => on('db://download', fn),
   overlayMoved: (fn: (p: { x: number; y: number }) => void) => on('overlay://moved', fn),
   overlayCursor: (fn: (c: { inside: boolean; x: number; y: number }) => void) => on('overlay://cursor', fn),
+  overlayMoveButton: (fn: () => void) => on('overlay://move-button', fn),
 };
 
 // Messages between the two webviews; `window` is the label of the receiving window.

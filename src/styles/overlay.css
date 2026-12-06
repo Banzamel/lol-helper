@@ -13,6 +13,11 @@ body.overlay-body { display: block; padding: 6px; }
 
 .w-head { display: flex; align-items: center; gap: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); }
 .w-head .spacer { flex: 1; }
+.w-move {
+  display: grid; place-items: center; width: 22px; height: 22px; margin: -3px -4px -3px 0; border-radius: 4px;
+  font-size: 15px; color: var(--muted); border: 1px solid rgba(200, 170, 110, 0.35); cursor: pointer;
+}
+.w-move.on { color: var(--teal); border-color: var(--teal); }
 .w-head .gold-text { font-size: 13px; font-weight: 700; letter-spacing: 0; text-transform: none; }
 
 .w-next { display: flex; gap: 10px; align-items: center; }

@@ -13,8 +13,9 @@ export const widgetWindow = {
   apply: (visible: boolean, interactive: boolean) => commands.overlayApply(visible, interactive),
   place: (x: number, y: number) => commands.overlayPlace(x, y),
   // `dragHeight`: the part from the top that drags the widget in move mode (Rust follows the
-  // cursor itself, so the game keeps focus); below it are the widget's own controls.
-  resize: (height: number, dragHeight: number) => commands.overlayResize(height, dragHeight),
+  // cursor itself, so the game keeps focus); below it are the widget's own controls. `button`:
+  // the move button (x, y, width, height), whose press Rust catches even while clicks pass through.
+  resize: (height: number, dragHeight: number, button: [number, number, number, number]) => commands.overlayResize(height, dragHeight, button),
   scale: (scale: number) => commands.overlayScale(scale),
   reload: () => commands.overlayReload(),
 };

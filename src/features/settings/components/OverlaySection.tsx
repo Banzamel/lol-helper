@@ -24,7 +24,7 @@ export function OverlaySection() {
     const failed = await overlay.applySettings();
     if (failed.length) toast.show(t('overlay.shortcutFailed', { keys: failed.join(', ') }), { error: true });
   };
-  const key = (name: 'toggleKey' | 'moveKey') => (
+  const key = (name: 'toggleKey') => (
     <input className="input hotkey" defaultValue={o[name]} onBlur={(e) => { if (e.target.value.trim() !== o[name]) void saveOverlay({ [name]: e.target.value.trim() }); }} />
   );
   return (
@@ -50,7 +50,6 @@ export function OverlaySection() {
         </div>
       </SettingRow>
       <SettingRow label={t('overlay.toggleKey')} hint={t('overlay.keyHint')}>{key('toggleKey')}</SettingRow>
-      <SettingRow label={t('overlay.moveKey')}>{key('moveKey')}</SettingRow>
       <div className="row-actions">
         <button className="btn" onClick={() => overlay.setPreview(!preview)}>{t(preview ? 'overlay.previewStop' : 'overlay.previewStart')}</button>
       </div>

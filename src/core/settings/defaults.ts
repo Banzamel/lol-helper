@@ -12,7 +12,6 @@ export interface OverlaySettings {
   // Logical (DPI-independent) position of the widget, null: default place.
   bounds: { x: number; y: number } | null;
   toggleKey: string;
-  moveKey: string;
 }
 
 export interface SettingsData {
@@ -47,6 +46,5 @@ export const DEFAULTS: SettingsData = {
     scale: 1,
     bounds: null,
     toggleKey: 'CommandOrControl+Shift+H',
-    moveKey: 'CommandOrControl+Shift+J',
   },
 };

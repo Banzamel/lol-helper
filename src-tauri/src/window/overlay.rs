@@ -1,7 +1,7 @@
 //! The in-game widget window: small, transparent, always on top, never in the taskbar. It never
 //! takes focus, so the game keeps the keyboard. While a match runs it lets every click through
-//! to the game; in move mode it takes the mouse: the tracker thread drags it and its own
-//! controls (the size slider) work. When to show it is decided by the frontend (OverlayService).
+//! to the game (except its move button, which the tracker thread watches); in move mode it takes
+//! the mouse: the tracker thread drags it and its own controls (the size slider) work. When to show it is decided by the frontend (OverlayService).
 
 use std::sync::Mutex;
 
@@ -27,11 +27,13 @@ pub struct OverlayState {
     height: f64,
     /// Unscaled height, from the top, of the part that drags the widget in move mode.
     pub drag_height: f64,
+    /// Unscaled rectangle (x, y, width, height) of the move button, which toggles move mode.
+    pub button: [f64; 4],
 }
 
 impl Default for OverlayState {
     fn default() -> Self {
-        Self { visible: false, interactive: false, scale: 1.0, height: HEIGHT, drag_height: HEIGHT }
+        Self { visible: false, interactive: false, scale: 1.0, height: HEIGHT, drag_height: HEIGHT, button: [0.0; 4] }
     }
 }
 
@@ -77,10 +79,11 @@ impl Overlay {
         Ok(())
     }
 
-    pub fn resize(&self, app: &AppHandle, height: f64, drag_height: f64) -> Result<()> {
+    pub fn resize(&self, app: &AppHandle, height: f64, drag_height: f64, button: [f64; 4]) -> Result<()> {
         let state = self.update(|s| {
             s.height = height.clamp(60.0, 460.0);
             s.drag_height = drag_height.max(0.0);
+            s.button = button;
         });
         fit(app, state)
     }

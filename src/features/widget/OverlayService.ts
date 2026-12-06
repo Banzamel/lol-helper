@@ -1,5 +1,6 @@
 // The in-game widget's behaviour, run in the main window: shown only while a match runs (or in
-// preview / move mode), hidden and moved with global hotkeys, placed where the player left it.
+// preview / move mode), hidden with a global hotkey, moved after a press on its move button,
+// placed where the player left it.
 // The widget window itself only renders what it is sent (WidgetApp).
 import { nativeEvents, registerHotkeys, widgetWindow, windowMessages } from '../../platform/index.ts';
 import { Store } from '../../shared/lib/Store.ts';
@@ -32,6 +33,7 @@ export class OverlayService {
     await this.registerShortcuts();
     this.live.store.subscribe(() => { void this.onGame(); });
     void nativeEvents.overlayMoved((pos) => this.rememberBounds(pos));
+    void nativeEvents.overlayMoveButton(() => this.toggleMove());
     // A reloaded widget page starts at 100% again.
     void windowMessages.listen(WIDGET_READY, () => { void widgetWindow.scale(this.settings.value.overlay.scale); void this.push(); });
     void windowMessages.listen<number>(WIDGET_SCALE, (scale) => this.setScale(scale));
@@ -39,8 +41,7 @@ export class OverlayService {
   }
 
   private registerShortcuts(): Promise<string[]> {
-    const { toggleKey, moveKey } = this.settings.value.overlay;
-    return registerHotkeys([[toggleKey, () => this.toggleVisible()], [moveKey, () => this.toggleMove()]]);
+    return registerHotkeys([[this.settings.value.overlay.toggleKey, () => this.toggleVisible()]]);
   }
 
   private rememberBounds(pos: { x: number; y: number }) {
