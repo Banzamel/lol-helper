@@ -4,6 +4,7 @@
 export const DATA_LOCALES: Record<string, string> = {
   pl: 'pl_PL',
   en: 'en_US',
+  es: 'es_ES',
 };
 
-export const DEFAULT_LANGUAGE = 'pl';
+export const DEFAULT_LANGUAGE = 'en';
